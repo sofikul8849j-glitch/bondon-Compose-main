@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bondon App</title>
+</head>
+<body>
+    <h1>Bondon App is Live!</h1>
+    <p>Check the console for connection status.</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    
+    <script>
+      // Apnar project-er thikana
+      const supabaseUrl = 'https://myfmgaeafsuqewdvtagy.supabase.co'; 
+      
+      // Apnar dewa Anon Key
+      const supabaseKey = 'Sb_publishable_nbdAsr5ScdAOkGXqVTJjtQ_J00K86fT'; 
+      
+      const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+      // Connection check korar jonno function
+      async function checkConnection() {
+          try {
+              const { data, error } = await supabase.from('profiles').select('*').limit(1);
+              if (error) {
+                  console.error("Connection Error:", error.message);
+              } else {
+                  console.log("Congratulations! Supabase connected successfully.", data);
+                  alert("Supabase connected successfully!");
+              }
+          } catch (err) {
+              console.error("Unexpected error:", err);
+          }
+      }
+
+      checkConnection();
+    </script>
+</body>
+</html>
